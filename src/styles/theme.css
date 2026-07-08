@@ -167,11 +167,6 @@
   font-family: 'Inter', sans-serif !important;
   font-weight: 400 !important;
 }
-[class*="Poppins:Regular"],
-[class*="Poppins:Regular"] * {
-  font-family: 'Poppins', sans-serif !important;
-  font-weight: 400 !important;
-}
 
 @layer base {
   * {

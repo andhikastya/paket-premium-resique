@@ -1,4 +1,6 @@
-import { Component, ReactNode, useEffect, useState } from "react";
+import { Component, ReactNode, type TouchEvent as ReactTouchEvent, useEffect, useRef, useState } from "react";
+
+import { cn } from "@/app/components/ui/utils";
 
 import imgHero     from "@/assets/images/858e132d9489ac54e1b2e82292106d60d6b606c5.webp";
 import imgBenefit1 from "@/assets/images/b2ffb932af7cfb953123e1b5b298ffa6b0fcb587.webp";
@@ -12,8 +14,7 @@ import imgSlide3   from "@/assets/images/047bdecdca93f9c5f3d97feace7fdad8b697c65
 import imgSlide4   from "@/assets/images/9891d03bced66905c49a2f5515656783593295b8.webp";
 import imgSlide5   from "@/assets/images/8806db3a4f4c83d44f2a5c2f4bea6321ed4b3a28.webp";
 
-const DESIGN_WIDTH = 480;
-const PROMO_END    = new Date("2026-07-09T23:59:59+07:00").getTime();
+const PROMO_END = new Date("2026-07-09T23:59:59+07:00").getTime();
 
 const FORM_URL = "https://forms.gle/W64JHQAeRSWi8hJv8";
 const WA_URL   = "https://wa.me/6287815338811";
@@ -31,35 +32,31 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
   }
 }
 
-// ─── Shared styles ────────────────────────────────────────────────────────────
+// ─── Shared class names ───────────────────────────────────────────────────────
+// `font-sans` = Plus Jakarta Sans (via --font-sans in theme.css).
 
-const fontBase: React.CSSProperties = { fontFamily: "'Plus Jakarta Sans', sans-serif" };
-const fontInter: React.CSSProperties = { fontFamily: "'Inter', sans-serif" };
+const CARD_CLASS =
+  "flex flex-col gap-2.5 rounded-[20px] p-[20px_18px_24px] border border-[rgba(134,239,172,0.3)] " +
+  "bg-[linear-gradient(to_bottom,rgba(8,16,69,0.55),rgba(0,49,114,0.35))] " +
+  "shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_0_0_1.5px_rgba(165,239,255,0.07)]";
 
-const cardStyle: React.CSSProperties = {
-  background   : "linear-gradient(to bottom, rgba(8,16,69,0.55), rgba(0,49,114,0.35))",
-  border       : "1px solid rgba(134,239,172,0.3)",
-  borderRadius : 20,
-  padding      : "20px 18px 24px",
-  display      : "flex",
-  flexDirection: "column",
-  gap          : 10,
-  boxShadow    : "0 8px 28px rgba(0,0,0,0.45), inset 0 0 0 1.5px rgba(165,239,255,0.07)",
-};
+const NUM_BOX_CLASS =
+  "bg-white text-black rounded-md py-[5px] px-[7px] text-[22px] font-extrabold leading-none min-w-[38px] text-center";
+const NUM_LABEL_CLASS =
+  "text-[9px] font-semibold text-[rgba(255,255,255,0.6)] uppercase tracking-[1px] mt-[3px]";
 
 // A green solid-color CTA button (Konsultasi Sekarang).
-function CtaButton({ href, children, style }: { href: string; children: ReactNode; style?: React.CSSProperties }) {
+function CtaButton({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      style={{
-        ...fontInter, display:"flex", alignItems:"center", justifyContent:"center",
-        background:"#8cc63f", color:"#020717", fontWeight:700, fontSize:14, textDecoration:"none",
-        borderRadius:11, padding:"14px 20px", width:"100%", maxWidth:316, boxSizing:"border-box",
-        ...style,
-      }}
+      className={cn(
+        "font-sans flex items-center justify-center bg-[#8cc63f] text-[#020717] font-bold text-sm no-underline",
+        "rounded-[11px] py-[14px] px-5 w-full max-w-[316px]",
+        className,
+      )}
     >
       {children}
     </a>
@@ -70,31 +67,31 @@ function CtaButton({ href, children, style }: { href: string; children: ReactNod
 
 function HeroSection() {
   return (
-    <section style={{ ...fontBase, display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center", padding:"32px 24px 12px", gap:22, width:"100%", boxSizing:"border-box" }}>
-      <img src={imgLogo} alt="Resique" style={{ width:210, maxWidth:"62%", height:"auto", display:"block" }} />
+    <section className="font-sans flex flex-col items-center text-center p-[32px_24px_12px] gap-[22px] w-full">
+      <img src={imgLogo} alt="Resique" className="w-[210px] max-w-[62%] h-auto block" />
 
-      <h1 style={{ ...fontBase, fontWeight:800, fontSize:"clamp(28px,9vw,42px)", lineHeight:1.12, letterSpacing:"-0.8px", margin:0, overflowWrap:"break-word" }}>
-        <span style={{ color:"#cdff8a" }}>Gak Perlu Modal Ratusan Juta</span><br />
-        <span style={{ color:"#ffffff" }}>Buat Punya</span><br />
-        <span style={{ color:"#ffffff" }}>Bisnis Laundry !!!</span>
+      <h1 className="font-sans font-extrabold text-[clamp(28px,9vw,42px)] leading-[1.12] tracking-[-0.8px] m-0 break-words">
+        <span className="text-[#cdff8a]">Gak Perlu Modal Ratusan Juta</span><br />
+        <span className="text-white">Buat Punya</span><br />
+        <span className="text-white">Bisnis Laundry !!!</span>
       </h1>
 
-      <div style={{ display:"flex", gap:10, justifyContent:"center", flexWrap:"wrap", width:"100%" }}>
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" style={{ ...fontInter, background:"#ffffff", color:"#35405f", border:"1px solid #b3bcd5", borderRadius:8, padding:"12px 18px", fontWeight:700, fontSize:14, textDecoration:"none", boxShadow:"0 1px 1px rgba(13,13,18,0.06)", flex:"1 1 140px", maxWidth:180 }}>Konsultasi Gratis</a>
-        <a href={WA_URL} target="_blank" rel="noopener noreferrer" style={{ ...fontInter, background:"#8cc63f", color:"#ffffff", border:"1px solid #8cc63f", borderRadius:8, padding:"12px 18px", fontWeight:700, fontSize:14, textDecoration:"none", boxShadow:"0 1px 1px rgba(13,13,18,0.06)", flex:"1 1 140px", maxWidth:180 }}>Hubungi Kami</a>
+      <div className="flex gap-2.5 justify-center flex-wrap w-full">
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-white text-[#35405f] border border-[#b3bcd5] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
+        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#8cc63f] text-white border border-[#8cc63f] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
       </div>
 
-      <div className="hati-hati-flow" style={{ background:"#eed1d1", border:"2px dashed #ed1600", borderRadius:8, padding:"13px 22px", maxWidth:360, width:"100%", boxSizing:"border-box" }}>
-        <p style={{ ...fontBase, fontWeight:500, fontSize:"clamp(17px,5.4vw,23px)", lineHeight:1.25, color:"#000000", margin:0, overflowWrap:"break-word" }}>
-          {"Tapi, "}<span style={{ fontWeight:800, color:"#ed1600" }}>HATI-HATI</span><br />
+      <div className="hati-hati-flow bg-[#eed1d1] border-2 border-dashed border-[#ed1600] rounded-lg py-[13px] px-[22px] max-w-[360px] w-full">
+        <p className="font-sans font-medium text-[clamp(17px,5.4vw,23px)] leading-[1.25] text-black m-0 break-words">
+          {"Tapi, "}<span className="font-extrabold text-[#ed1600]">HATI-HATI</span><br />
           kalau ditawari harga terlalu murah.
         </p>
       </div>
 
-      <div style={{ ...fontBase, fontWeight:500, fontSize:14, lineHeight:1.55, color:"rgba(255,255,255,0.92)", maxWidth:392, display:"flex", flexDirection:"column", gap:12 }}>
-        <p style={{ margin:0, fontStyle:"italic" }}>Selisih harga 3-5 juta terlihat besar di awal.</p>
-        <p style={{ margin:0 }}>Tapi mesin yang rusak di bulan ke-3, dan supplier Anda hilang saat Anda butuh bantuan.</p>
-        <p style={{ margin:0, fontWeight:700, color:"#cdff8a" }}>itu alasan yang bikin banyak orang akhirnya ke Resique !</p>
+      <div className="font-sans font-medium text-sm leading-[1.55] text-[rgba(255,255,255,0.92)] max-w-[392px] flex flex-col gap-3">
+        <p className="m-0 italic">Selisih harga 3-5 juta terlihat besar di awal.</p>
+        <p className="m-0">Tapi mesin yang rusak di bulan ke-3, dan supplier Anda hilang saat Anda butuh bantuan.</p>
+        <p className="m-0 font-bold text-[#cdff8a]">itu alasan yang bikin banyak orang akhirnya ke Resique !</p>
       </div>
     </section>
   );
@@ -105,9 +102,9 @@ function HeroSection() {
 
 function KataMerekaSection() {
   return (
-    <section style={{ ...fontBase, display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center", padding:"30px 24px 24px", gap:18, width:"100%", boxSizing:"border-box" }}>
-      <h2 style={{ ...fontBase, fontWeight:700, fontSize:"clamp(20px,6vw,24px)", letterSpacing:"-0.46px", color:"#ffffff", margin:0 }}>Kata Mereka</h2>
-      <img src={imgChat} alt="Testimoni chat member Resique" style={{ width:"100%", maxWidth:330, height:"auto", display:"block", borderRadius:12 }} />
+    <section className="font-sans flex flex-col items-center text-center p-[30px_24px_24px] gap-[18px] w-full">
+      <h2 className="font-sans font-bold text-[clamp(20px,6vw,24px)] tracking-[-0.46px] text-white m-0">Kata Mereka</h2>
+      <img src={imgChat} alt="Testimoni chat member Resique" className="w-full max-w-[330px] h-auto block rounded-xl" />
     </section>
   );
 }
@@ -122,17 +119,17 @@ const apalagiFears = [
 
 function ApalagiSection() {
   return (
-    <section style={{ ...fontBase, display:"flex", flexDirection:"column", alignItems:"stretch", width:"100%", boxSizing:"border-box" }}>
-      <h2 style={{ ...fontInter, fontWeight:700, fontSize:"clamp(19px,5.6vw,24px)", lineHeight:1.3, color:"#ffffff", textAlign:"center", margin:0, padding:"6px 24px 22px" }}>
+    <section className="font-sans flex flex-col items-stretch w-full">
+      <h2 className="font-sans font-bold text-[clamp(19px,5.6vw,24px)] leading-[1.3] text-white text-center m-0 p-[6px_24px_22px]">
         Apalagi, Mau Buka Usaha Laundry Pasti Banyak Takutnya, Kan?
       </h2>
-      <div style={{ background:"#f5f6f9", display:"flex", flexDirection:"column", gap:18, padding:"28px 26px", width:"100%", boxSizing:"border-box" }}>
+      <div className="bg-[#f5f6f9] flex flex-col gap-[18px] p-[28px_26px] w-full">
         {apalagiFears.map((t, i) => (
-          <div key={i} style={{ display:"flex", gap:14, alignItems:"flex-start", textAlign:"left" }}>
-            <span aria-hidden style={{ flexShrink:0, width:24, height:24, borderRadius:"50%", background:"#8cc63f", display:"flex", alignItems:"center", justifyContent:"center", marginTop:1 }}>
+          <div key={i} className="flex gap-[14px] items-start text-left">
+            <span aria-hidden className="shrink-0 w-6 h-6 rounded-full bg-[#8cc63f] flex items-center justify-center mt-px">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </span>
-            <p style={{ ...fontInter, fontWeight:400, fontSize:15, lineHeight:1.5, color:"#35405f", margin:0 }}>{t}</p>
+            <p className="font-sans font-normal text-[15px] leading-normal text-[#35405f] m-0">{t}</p>
           </div>
         ))}
       </div>
@@ -146,27 +143,27 @@ const paketSlides = [imgSlide2, imgSlide3, imgSlide4, imgSlide5];
 
 function MauMurahSection() {
   return (
-    <section style={{ ...fontBase, display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center", padding:"40px 24px 8px", gap:24, width:"100%", boxSizing:"border-box" }}>
-      <div style={{ display:"flex", flexDirection:"column", gap:14, alignItems:"center", width:"100%" }}>
-        <h2 style={{ ...fontBase, fontWeight:800, fontSize:"clamp(30px,9vw,42px)", lineHeight:1.05, letterSpacing:"-0.84px", margin:0 }}>
-          <span style={{ color:"#cdff8a" }}>Mau Murah,</span><br />
-          <span style={{ color:"#ffffff" }}>Tapi tetap Aman?</span>
+    <section className="font-sans flex flex-col items-center text-center p-[40px_24px_8px] gap-6 w-full">
+      <div className="flex flex-col gap-[14px] items-center w-full">
+        <h2 className="font-sans font-extrabold text-[clamp(30px,9vw,42px)] leading-[1.05] tracking-[-0.84px] m-0">
+          <span className="text-[#cdff8a]">Mau Murah,</span><br />
+          <span className="text-white">Tapi tetap Aman?</span>
         </h2>
-        <div style={{ ...fontInter, color:"#ffffff", fontSize:16, lineHeight:1.4 }}>
-          <p style={{ margin:0, fontWeight:700 }}>Hanya <span style={{ color:"#d2ff99" }}>Resique Supermarket Laundry</span></p>
-          <p style={{ margin:0, fontWeight:400 }}>Paket Usaha Laundry Mulai 24 Jutaan!</p>
+        <div className="font-sans text-white text-base leading-[1.4]">
+          <p className="m-0 font-bold">Hanya <span className="text-[#d2ff99]">Resique Supermarket Laundry</span></p>
+          <p className="m-0 font-normal">Paket Usaha Laundry Mulai 24 Jutaan!</p>
         </div>
       </div>
 
-      <img src={imgLogo} alt="Resique" style={{ width:200, maxWidth:"58%", height:"auto", display:"block" }} />
+      <img src={imgLogo} alt="Resique" className="w-[200px] max-w-[58%] h-auto block" />
 
-      <div style={{ background:"#d2ff99", border:"1px solid #000000", borderRadius:999, padding:"10px 24px", maxWidth:374, width:"100%", boxSizing:"border-box" }}>
-        <p style={{ ...fontInter, fontWeight:700, fontSize:14, lineHeight:1.35, color:"#031945", margin:0 }}>Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
+      <div className="bg-[#d2ff99] border border-black rounded-full py-2.5 px-6 max-w-[374px] w-full">
+        <p className="font-sans font-bold text-sm leading-[1.35] text-[#031945] m-0">Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
       </div>
 
-      <div style={{ display:"flex", flexDirection:"column", gap:16, width:"100%", maxWidth:382, marginTop:8 }}>
+      <div className="flex flex-col gap-4 w-full max-w-[382px] mt-2">
         {paketSlides.map((src, i) => (
-          <img key={i} src={src} alt={`Paket usaha laundry Resique slide ${i + 2}`} style={{ width:"100%", height:"auto", display:"block", borderRadius:16, boxShadow:"0 6px 18px rgba(0,0,0,0.3)" }} />
+          <img key={i} src={src} alt={`Paket usaha laundry Resique slide ${i + 2}`} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
         ))}
       </div>
     </section>
@@ -190,49 +187,41 @@ function useCountdown(target: number) {
   ];
 }
 
-const numBoxStyle: React.CSSProperties = {
-  background:"#ffffff", color:"#000000", borderRadius:6, padding:"5px 7px",
-  fontSize:22, fontWeight:800, lineHeight:1, minWidth:38, textAlign:"center",
-};
-const numLabelStyle: React.CSSProperties = {
-  fontSize:9, fontWeight:600, color:"rgba(255,255,255,0.6)", textTransform:"uppercase", letterSpacing:"1px", marginTop:3,
-};
-
 function CtaCountdownSection() {
   const units = useCountdown(PROMO_END);
   return (
-    <section style={{ ...fontBase, display:"flex", justifyContent:"center", padding:"44px 24px", width:"100%", boxSizing:"border-box" }}>
-      <div style={{ backgroundImage:"linear-gradient(201deg, rgb(83,183,170) 11%, rgb(68,168,99) 56%)", border:"2px solid rgba(255,221,81,0.55)", borderRadius:24, padding:"36px 24px", maxWidth:380, width:"100%", boxSizing:"border-box", display:"flex", flexDirection:"column", alignItems:"center", gap:26 }}>
+    <section className="font-sans flex justify-center p-[44px_24px] w-full">
+      <div className="bg-[linear-gradient(201deg,rgb(83,183,170)_11%,rgb(68,168,99)_56%)] border-2 border-[rgba(255,221,81,0.55)] rounded-3xl p-[36px_24px] max-w-[380px] w-full flex flex-col items-center gap-[26px]">
 
         {/* Pricing recap */}
-        <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:6, width:"100%" }}>
-          <span style={{ backgroundImage:"linear-gradient(to bottom,#ff5252,#c81616)", color:"#fff", fontWeight:800, fontSize:11, letterSpacing:"0.88px", textTransform:"uppercase", borderRadius:999, padding:"6px 18px" }}>Harga Spesial 7 Orang Tercepat</span>
-          <span style={{ color:"rgba(255,255,255,0.82)", fontWeight:700, fontSize:12, letterSpacing:"0.96px", textTransform:"uppercase", marginTop:4 }}>Start From</span>
-          <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"center", gap:4 }}>
-            <span style={{ color:"#fff", fontWeight:700, fontSize:22, marginTop:8 }}>Rp</span>
-            <span style={{ fontWeight:800, fontSize:"clamp(46px,15vw,64px)", lineHeight:1, letterSpacing:"-2px", backgroundImage:"linear-gradient(93deg,#ffcf61,#ffe6ad)", WebkitBackgroundClip:"text", backgroundClip:"text", color:"transparent", WebkitTextFillColor:"transparent" }}>24JUTAAN</span>
+        <div className="flex flex-col items-center gap-1.5 w-full">
+          <span className="bg-[linear-gradient(to_bottom,#ff5252,#c81616)] text-white font-extrabold text-[11px] tracking-[0.88px] uppercase rounded-full py-1.5 px-[18px]">Harga Spesial 7 Orang Tercepat</span>
+          <span className="text-[rgba(255,255,255,0.82)] font-bold text-xs tracking-[0.96px] uppercase mt-1">Start From</span>
+          <div className="flex items-start justify-center gap-1">
+            <span className="text-white font-bold text-[22px] mt-2">Rp</span>
+            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">24JUTAAN</span>
           </div>
-          <span style={{ background:"#ffdd51", color:"#0c0c0c", fontWeight:800, fontSize:12.5, letterSpacing:"0.25px", borderRadius:999, padding:"7px 14px", border:"1px solid rgba(34,197,94,0.45)" }}>Hemat Hingga 10 Jutaan</span>
+          <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Hemat Hingga 10 Jutaan</span>
         </div>
 
         {/* Countdown */}
-        <div style={{ backgroundImage:"linear-gradient(to bottom,#247668,#14453d)", borderRadius:15, maxWidth:316, width:"100%", boxSizing:"border-box", padding:"15px 13px", display:"flex", flexDirection:"column", alignItems:"center", gap:10 }}>
-          <span style={{ color:"#fff", fontWeight:800, fontSize:9.5, letterSpacing:"1.6px", textTransform:"uppercase" }}>Promo Berakhir Dalam</span>
-          <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"center", gap:6 }}>
+        <div className="bg-[linear-gradient(to_bottom,#247668,#14453d)] rounded-[15px] max-w-[316px] w-full p-[15px_13px] flex flex-col items-center gap-2.5">
+          <span className="text-white font-extrabold text-[9.5px] tracking-[1.6px] uppercase">Promo Berakhir Dalam</span>
+          <div className="flex items-start justify-center gap-1.5">
             {units.map((u, i) => (
-              <div key={u.label} style={{ display:"flex", alignItems:"flex-start", gap:6 }}>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center" }}>
-                  <span style={numBoxStyle}>{String(u.value).padStart(2, "0")}</span>
-                  <span style={numLabelStyle}>{u.label}</span>
+              <div key={u.label} className="flex items-start gap-1.5">
+                <div className="flex flex-col items-center">
+                  <span className={NUM_BOX_CLASS}>{String(u.value).padStart(2, "0")}</span>
+                  <span className={NUM_LABEL_CLASS}>{u.label}</span>
                 </div>
                 {i < units.length - 1 && (
-                  <span style={{ height:34, display:"flex", alignItems:"center", fontSize:20, fontWeight:700, color:"rgba(255,255,255,0.35)" }}>:</span>
+                  <span className="h-[34px] flex items-center text-xl font-bold text-[rgba(255,255,255,0.35)]">:</span>
                 )}
               </div>
             ))}
           </div>
-          <p style={{ margin:0, color:"#fff", fontWeight:600, fontSize:11 }}>
-            Slot tinggal <span style={{ fontWeight:800, color:"#ff5555" }}>2</span> dari 7
+          <p className="m-0 text-white font-semibold text-[11px]">
+            Slot tinggal <span className="font-extrabold text-[#ff5555]">2</span> dari 7
           </p>
         </div>
 
@@ -254,13 +243,13 @@ const kenapaFeatures = [
 
 function KenapaCard({ f }: { f: typeof kenapaFeatures[0] }) {
   return (
-    <div style={cardStyle}>
-      <div style={{ fontSize: 28, lineHeight: 1 }}>{f.icon}</div>
-      <div style={{ ...fontBase, fontWeight: 800, fontSize: 18, lineHeight: 1.3 }}>
-        {f.green && <span style={{ color: "#d2ff99" }}>{f.green}<br /></span>}
-        {f.white && <span style={{ color: "#fff"    }}>{f.white}</span>}
+    <div className={CARD_CLASS}>
+      <div className="text-[28px] leading-none">{f.icon}</div>
+      <div className="font-sans font-extrabold text-lg leading-[1.3]">
+        {f.green && <span className="text-[#d2ff99]">{f.green}<br /></span>}
+        {f.white && <span className="text-white">{f.white}</span>}
       </div>
-      <p style={{ ...fontBase, fontWeight: 500, fontSize: 13, lineHeight: 1.6, color: "rgba(255,255,255,0.72)", margin: 0 }}>
+      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[rgba(255,255,255,0.72)] m-0">
         {f.desc}
       </p>
     </div>
@@ -269,19 +258,19 @@ function KenapaCard({ f }: { f: typeof kenapaFeatures[0] }) {
 
 function KenapaResiqueSection() {
   return (
-    <div style={{ background:"linear-gradient(to bottom,#003172,#00060e)", width: "100%", padding:"48px 24px 64px", boxSizing:"border-box", display:"flex", flexDirection:"column", alignItems:"center", gap: 32, ...fontBase }}>
-      <div style={{ textAlign:"center" }}>
-        <h2 style={{ ...fontBase, fontSize:30, fontWeight:800, letterSpacing:"-0.3px", lineHeight:1.05, margin:"0 0 8px", color:"#fff" }}>
-          {"Kenapa "}<span style={{ color:"#cdff8a" }}>Resique?</span>
+    <div className="font-sans bg-[linear-gradient(to_bottom,#003172,#00060e)] w-full p-[48px_24px_64px] flex flex-col items-center gap-8">
+      <div className="text-center">
+        <h2 className="font-sans text-[30px] font-extrabold tracking-[-0.3px] leading-[1.05] m-0 mb-2 text-white">
+          {"Kenapa "}<span className="text-[#cdff8a]">Resique?</span>
         </h2>
-        <p style={{ ...fontBase, fontSize:14, fontWeight:500, color:"rgba(255,255,255,0.7)", margin:0 }}>
+        <p className="font-sans text-sm font-medium text-[rgba(255,255,255,0.7)] m-0">
           Alasan kenapa Resique beda dari penjual paket lainnya.
         </p>
       </div>
-      <div style={{ width:"100%", borderRadius:20, overflow:"hidden", boxShadow:"0 12px 32px rgba(0,0,0,0.5)" }}>
-        <img src={imgHero} alt="Resique laundry machines" style={{ width:"100%", display:"block", objectFit:"cover" }} />
+      <div className="w-full rounded-[20px] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+        <img src={imgHero} alt="Resique laundry machines" className="w-full block object-cover" />
       </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:16, width:"100%" }}>
+      <div className="flex flex-col gap-4 w-full">
         {kenapaFeatures.map((f, i) => <KenapaCard key={i} f={f} />)}
       </div>
     </div>
@@ -301,21 +290,21 @@ const benefitItems: BenefitItem[] = [
 
 function BenefitCard({ item }: { item: BenefitItem }) {
   return (
-    <div style={cardStyle}>
-      <div style={{ ...fontBase, fontWeight:800, fontSize:18, lineHeight:1.35 }}>
-        {item.yellow && <span style={{ color:"#ffd500" }}>{item.yellow}<br /></span>}
-        {item.green  && <span style={{ color:"#d8ffa4" }}>{item.green }<br /></span>}
-        {item.white  && <span style={{ color:"#ffffff" }}>{item.white }</span>}
+    <div className={CARD_CLASS}>
+      <div className="font-sans font-extrabold text-lg leading-[1.35]">
+        {item.yellow && <span className="text-[#ffd500]">{item.yellow}<br /></span>}
+        {item.green  && <span className="text-[#d8ffa4]">{item.green }<br /></span>}
+        {item.white  && <span className="text-white">{item.white }</span>}
       </div>
-      <p style={{ ...fontBase, fontWeight:500, fontSize:13, lineHeight:1.6, color:"rgba(255,255,255,0.72)", margin:0 }}>
+      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[rgba(255,255,255,0.72)] m-0">
         {item.desc}
       </p>
-      <div style={{ background:"rgba(0,0,0,0.25)", borderRadius:12, overflow:"hidden", padding:"12px 10px 10px" }}>
-        <img src={item.img} alt="" style={{ width:"100%", borderRadius:8, display:"block" }} />
+      <div className="bg-[rgba(0,0,0,0.25)] rounded-xl overflow-hidden p-[12px_10px_10px]">
+        <img src={item.img} alt="" className="w-full rounded-lg block" />
       </div>
       {item.badge && (
-        <div style={{ display:"flex", justifyContent:"center", marginTop:4 }}>
-          <span style={{ ...fontBase, fontWeight:800, fontSize:13, color:"#1a1300", background:"#d8ffa4", borderRadius:999, padding:"8px 20px", boxShadow:"0 6px 9px rgba(225,197,84,0.4), inset 0 -2px 0 rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.45)" }}>
+        <div className="flex justify-center mt-1">
+          <span className="font-sans font-extrabold text-[13px] text-[#1a1300] bg-[#d8ffa4] rounded-full py-2 px-5 shadow-[0_6px_9px_rgba(225,197,84,0.4),inset_0_-2px_0_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)]">
             {item.badge}
           </span>
         </div>
@@ -326,32 +315,171 @@ function BenefitCard({ item }: { item: BenefitItem }) {
 
 function BenefitLainnyaSection() {
   return (
-    <div style={{ background:"linear-gradient(to bottom,#001a3d,#00060e)", width: "100%", padding:"48px 24px 40px", boxSizing:"border-box", display:"flex", flexDirection:"column", alignItems:"center", gap:32, ...fontBase }}>
-      <div style={{ textAlign:"center", display:"flex", flexDirection:"column", gap:8 }}>
-        <h2 style={{ ...fontBase, fontSize:30, fontWeight:800, letterSpacing:"-0.3px", lineHeight:1.05, margin:0, color:"#fff" }}>
+    <div className="font-sans bg-[linear-gradient(to_bottom,#001a3d,#00060e)] w-full p-[48px_24px_40px] flex flex-col items-center gap-8">
+      <div className="text-center flex flex-col gap-2">
+        <h2 className="font-sans text-[30px] font-extrabold tracking-[-0.3px] leading-[1.05] m-0 text-white">
           Ditambah Benefit Lainnya
         </h2>
-        <p style={{ ...fontBase, fontSize:14, fontWeight:500, color:"rgba(255,255,255,0.7)", margin:0 }}>
+        <p className="font-sans text-sm font-medium text-[rgba(255,255,255,0.7)] m-0">
           alasan kenapa pelanggan ujung-ujungnya ke Resique
         </p>
       </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:20, width:"100%" }}>
+      <div className="flex flex-col gap-5 w-full">
         {benefitItems.map((item, i) => <BenefitCard key={i} item={item} />)}
       </div>
     </div>
   );
 }
 
-// ─── Section: Penutup (Mereka udah buktikan) ─────────────────────────────────
+// ─── Section: Penutup / Testimonial (video carousel) ─────────────────────────
+
+const testimonialVideos = [
+  { id: "DB3-gwA9KjI", label: "Rekomendasi RSL" },
+  { id: "VXHADO3EOFY", label: "Testimoni member Resique 1" },
+  { id: "LusAcJRonFo", label: "Testimoni member Resique 2" },
+  { id: "3vwI5_Jym60", label: "Testimoni member Resique 3" },
+];
+
+const CARD_W = 236;               // px — width of a single video card
+const CARD_GAP = 18;              // px — gap between cards
+const STEP = CARD_W + CARD_GAP;   // px — distance to advance per slide
+
+function PlayIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+
+function VideoCard({
+  v,
+  active,
+  onActivate,
+}: {
+  v: (typeof testimonialVideos)[number];
+  active: boolean;
+  onActivate: () => void;
+}) {
+  const [playing, setPlaying] = useState(false);
+
+  // Stop playback when the card is slid away from the center.
+  useEffect(() => { if (!active) setPlaying(false); }, [active]);
+
+  return (
+    <div
+      className="shrink-0 transition-all duration-300 ease-out"
+      style={{ width: CARD_W, transform: active ? "scale(1)" : "scale(0.84)", opacity: active ? 1 : 0.45 }}
+    >
+      <button
+        type="button"
+        onClick={() => (active ? setPlaying(true) : onActivate())}
+        aria-label={active ? `Putar video: ${v.label}` : `Lihat video: ${v.label}`}
+        className={cn(
+          "relative block w-full aspect-[9/16] rounded-[26px] overflow-hidden bg-black cursor-pointer p-0",
+          active
+            ? "border-2 border-[#cdff8a] shadow-[0_0_30px_rgba(205,255,138,0.55)]"
+            : "border border-[rgba(255,255,255,0.08)]",
+        )}
+      >
+        {playing && active ? (
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src={`https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`}
+            title={v.label}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <>
+            <img
+              src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`}
+              alt={v.label}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-[rgba(0,0,0,0.15)]">
+              <PlayIcon className="w-14 h-14 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]" />
+            </span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
 
 function PenutupSection() {
+  const [active, setActive] = useState(0);
+  const n = testimonialVideos.length;
+  const touchX = useRef<number | null>(null);
+
+  const go = (i: number) => setActive(Math.max(0, Math.min(n - 1, i)));
+
+  const onTouchStart = (e: ReactTouchEvent) => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e: ReactTouchEvent) => {
+    if (touchX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    touchX.current = null;
+  };
+
   return (
-    <section style={{ ...fontBase, background:"linear-gradient(to bottom,#001a3d,#00060e)", display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center", gap:28, padding:"44px 24px 48px", width:"100%", boxSizing:"border-box" }}>
-      <h2 style={{ ...fontBase, fontWeight:800, fontSize:"clamp(22px,7vw,28px)", lineHeight:1.2, color:"#ffffff", margin:0 }}>
-        Mereka udah buktikan,<br />
-        sekarang giliran <span style={{ color:"#d2ff99" }}>Anda.</span>
+    <section className="font-sans bg-[linear-gradient(to_bottom,#001a3d,#00060e)] flex flex-col items-center text-center gap-6 p-[44px_0_48px] w-full overflow-hidden">
+
+      <h2 className="font-sans font-extrabold text-[clamp(24px,7.5vw,32px)] leading-[1.15] text-white m-0 px-6">
+        Dan ini kata <span className="text-[#cdff8a]">500+ member</span> Resique
       </h2>
-      <CtaButton href={FORM_URL}>Konsultasi Sekarang</CtaButton>
+
+      <div className="flex items-center justify-center gap-2 text-[rgba(255,255,255,0.75)] px-6">
+        <button type="button" onClick={() => go(active - 1)} aria-label="Video sebelumnya" className="text-lg leading-none disabled:opacity-30" disabled={active === 0}>‹</button>
+        <span className="font-medium text-[15px]">Geser untuk lihat semua video</span>
+        <button type="button" onClick={() => go(active + 1)} aria-label="Video berikutnya" className="text-lg leading-none disabled:opacity-30" disabled={active === n - 1}>›</button>
+      </div>
+
+      <p className="font-sans font-bold text-[clamp(17px,5vw,20px)] m-0 px-6">
+        <span className="text-[#8cc63f]">Dengar langsung</span> <span className="text-white">dari mereka:</span>
+      </p>
+
+      {/* Video carousel */}
+      <div className="relative w-full overflow-hidden py-4" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div
+          className="flex items-center transition-transform duration-300 ease-out"
+          style={{
+            gap: CARD_GAP,
+            paddingLeft: `calc(50% - ${CARD_W / 2}px)`,
+            paddingRight: `calc(50% - ${CARD_W / 2}px)`,
+            transform: `translateX(-${active * STEP}px)`,
+          }}
+        >
+          {testimonialVideos.map((v, i) => (
+            <VideoCard key={v.id} v={v} active={i === active} onActivate={() => go(i)} />
+          ))}
+        </div>
+      </div>
+
+      {/* Dots */}
+      <div className="flex items-center justify-center gap-2">
+        {testimonialVideos.map((v, i) => (
+          <button
+            key={v.id}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Ke video ${i + 1}`}
+            className={cn(
+              "h-2 rounded-full transition-all duration-300",
+              i === active ? "w-6 bg-[#cdff8a]" : "w-2 bg-[rgba(255,255,255,0.25)]",
+            )}
+          />
+        ))}
+      </div>
+
+      <h2 className="font-sans font-extrabold text-[clamp(22px,7vw,28px)] leading-[1.2] text-white m-0 mt-2 px-6">
+        Mereka udah buktikan,<br />
+        sekarang giliran <span className="text-[#d2ff99]">Anda.</span>
+      </h2>
+      <div className="flex justify-center w-full px-6">
+        <CtaButton href={FORM_URL}>Konsultasi Sekarang</CtaButton>
+      </div>
     </section>
   );
 }
@@ -360,7 +488,7 @@ function PenutupSection() {
 
 function ResiqueFlow() {
   return (
-    <div style={{ ...fontBase, width:"100%", background:"#02113a", display:"flex", flexDirection:"column", overflowX:"hidden" }}>
+    <div className="font-sans w-full bg-[#02113a] flex flex-col overflow-x-hidden">
       <style>{`
         @keyframes heroPulse { from { transform: scale(0.94); } to { transform: scale(1); } }
         .hati-hati-flow { animation: heroPulse 1s cubic-bezier(0,0,0.58,1) infinite alternate; transform-origin:center center; }
@@ -384,7 +512,7 @@ function ResiqueFlow() {
 export default function App() {
   return (
     <div className="min-h-screen w-full bg-[#02113a] flex justify-center">
-      <div style={{ width:"100%", maxWidth:`${DESIGN_WIDTH}px` }}>
+      <div className="w-full max-w-[480px]">
         <ErrorBoundary>
           <ResiqueFlow />
         </ErrorBoundary>
