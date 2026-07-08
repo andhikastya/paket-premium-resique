@@ -36,3 +36,6 @@ pnpm-debug.log*
 # Misc temp files
 _tmp_*
 *.tmp
+
+# Claude Code local config
+.claude/
