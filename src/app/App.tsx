@@ -10,11 +10,14 @@ import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a
 import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
 import imgChat     from "@/assets/images/chat-testimoni-redacted.webp";
 import imgSlide2   from "@/assets/images/890844e18ec7c32c7f8b9fbb8dfadaac310bcc1e.webp";
-import imgSlide3   from "@/assets/images/047bdecdca93f9c5f3d97feace7fdad8b697c65c.webp";
-import imgSlide4   from "@/assets/images/9891d03bced66905c49a2f5515656783593295b8.webp";
-import imgSlide5   from "@/assets/images/8806db3a4f4c83d44f2a5c2f4bea6321ed4b3a28.webp";
+import imgSlide3   from "@/assets/images/paket-usaha-39.jpg";
+import imgSlide4   from "@/assets/images/paket-usaha-43.jpg";
+import imgSlide5   from "@/assets/images/paket-usaha-75.jpg";
 
-const PROMO_END = new Date("2026-07-09T23:59:59+07:00").getTime();
+// Countdown repeats every 7 days, anchored to a fixed date so every visitor
+// sees the same remaining time. When it hits zero a new 7-day cycle starts.
+const PROMO_CYCLE_MS = 7 * 24 * 60 * 60 * 1000;
+const PROMO_ANCHOR = new Date("2026-09-01T00:00:00+07:00").getTime();
 
 const FORM_URL = "https://forms.gle/W64JHQAeRSWi8hJv8";
 const WA_URL   = "https://wa.me/6287815338811";
@@ -172,13 +175,14 @@ function MauMurahSection() {
 
 // ─── Section: CTA + Countdown (Promo Berakhir Dalam) ─────────────────────────
 
-function useCountdown(target: number) {
+function useCountdown(anchor: number, cycleMs: number) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
-  const total = Math.max(0, Math.floor((target - now) / 1000));
+  const elapsed = ((now - anchor) % cycleMs + cycleMs) % cycleMs;
+  const total = Math.floor((cycleMs - elapsed) / 1000);
   return [
     { label: "Hari",  value: Math.floor(total / 86400) },
     { label: "Jam",   value: Math.floor((total % 86400) / 3600) },
@@ -188,7 +192,7 @@ function useCountdown(target: number) {
 }
 
 function CtaCountdownSection() {
-  const units = useCountdown(PROMO_END);
+  const units = useCountdown(PROMO_ANCHOR, PROMO_CYCLE_MS);
   return (
     <section className="font-sans flex justify-center p-[44px_24px] w-full">
       <div className="bg-[linear-gradient(201deg,rgb(83,183,170)_11%,rgb(68,168,99)_56%)] border-2 border-[rgba(255,221,81,0.55)] rounded-3xl p-[36px_24px] max-w-[380px] w-full flex flex-col items-center gap-[26px]">
