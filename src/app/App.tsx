@@ -10,9 +10,9 @@ import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a
 import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
 import imgChat     from "@/assets/images/chat-testimoni-redacted.webp";
 import imgSlide2   from "@/assets/images/890844e18ec7c32c7f8b9fbb8dfadaac310bcc1e.webp";
-import imgSlide3   from "@/assets/images/paket-usaha-39.jpg";
-import imgSlide4   from "@/assets/images/paket-usaha-43.jpg";
-import imgSlide5   from "@/assets/images/paket-usaha-75.jpg";
+import imgSlide3   from "@/assets/images/paket-usaha-39.webp";
+import imgSlide4   from "@/assets/images/paket-usaha-43.webp";
+import imgSlide5   from "@/assets/images/paket-usaha-75.webp";
 
 // Countdown repeats every 7 days, anchored to a fixed date so every visitor
 // sees the same remaining time. When it hits zero a new 7-day cycle starts.
