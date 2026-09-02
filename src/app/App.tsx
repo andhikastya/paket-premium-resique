@@ -9,7 +9,6 @@ import imgBenefit3 from "@/assets/images/225073fc6075f243f1e9242b9a679ff3ab841a9
 import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a7.webp";
 import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
 import imgChat     from "@/assets/images/chat-testimoni-redacted.webp";
-import imgSlide2   from "@/assets/images/890844e18ec7c32c7f8b9fbb8dfadaac310bcc1e.webp";
 import imgSlide3   from "@/assets/images/paket-usaha-39.webp";
 import imgSlide4   from "@/assets/images/paket-usaha-43.webp";
 import imgSlide5   from "@/assets/images/paket-usaha-75.webp";
@@ -142,7 +141,7 @@ function ApalagiSection() {
 
 // ─── Section: Mau Murah (pricing intro + paket slides) ───────────────────────
 
-const paketSlides = [imgSlide2, imgSlide3, imgSlide4, imgSlide5];
+const paketSlides = [imgSlide3, imgSlide4, imgSlide5];
 
 function MauMurahSection() {
   return (
@@ -166,7 +165,7 @@ function MauMurahSection() {
 
       <div className="flex flex-col gap-4 w-full max-w-[382px] mt-2">
         {paketSlides.map((src, i) => (
-          <img key={i} src={src} alt={`Paket usaha laundry Resique slide ${i + 2}`} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
+          <img key={i} src={src} alt={`Paket usaha laundry Resique slide ${i + 1}`} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
         ))}
       </div>
     </section>
@@ -203,7 +202,7 @@ function CtaCountdownSection() {
           <span className="text-[rgba(255,255,255,0.82)] font-bold text-xs tracking-[0.96px] uppercase mt-1">Start From</span>
           <div className="flex items-start justify-center gap-1">
             <span className="text-white font-bold text-[22px] mt-2">Rp</span>
-            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">24JUTAAN</span>
+            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">39JUTAAN</span>
           </div>
           <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Hemat Hingga 10 Jutaan</span>
         </div>
