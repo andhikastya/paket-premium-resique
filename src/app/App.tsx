@@ -155,7 +155,7 @@ function MauMurahSection() {
         </h2>
         <div className="font-sans text-white text-base leading-[1.4]">
           <p className="m-0 font-bold">Hanya <span className="text-[#d2ff99]">Resique Supermarket Laundry</span></p>
-          <p className="m-0 font-normal">Paket Usaha Laundry Mulai 24 Jutaan!</p>
+          <p className="m-0 font-normal">Paket Usaha Laundry Mulai 19 Jutaan!</p>
         </div>
       </div>
 
