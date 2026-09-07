@@ -204,7 +204,7 @@ function CtaCountdownSection() {
           <span className="text-[rgba(255,255,255,0.82)] font-bold text-xs tracking-[0.96px] uppercase mt-1">Start From</span>
           <div className="flex items-start justify-center gap-1">
             <span className="text-white font-bold text-[22px] mt-2">Rp</span>
-            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">39JUTAAN</span>
+            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">19JUTAAN</span>
           </div>
           <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Hemat Hingga 10 Jutaan</span>
         </div>
