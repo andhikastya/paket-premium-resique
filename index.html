@@ -21,7 +21,22 @@
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '675104811637490');
               fbq('init', '1360970855662506');
+              fbq('init', '1771848387241512');
               fbq('track', 'PageView');
+
+              // Click events go to pixel 1771848387241512 only (trackSingle): the two
+              // older pixels already track clicks via codeless rules in Meta Events
+              // Manager, so fbq('track') here would double count them. One delegated
+              // listener = one event per click:
+              //   link with data-pixel-event="…" -> that event (Konsultasi -> AddToWishlist)
+              //   any other WhatsApp link        -> InitiateCheckout (Hubungi Kami)
+              document.addEventListener('click', function (e) {
+                var a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var ev = a.getAttribute('data-pixel-event') ||
+                  (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href) ? 'InitiateCheckout' : '');
+                if (ev) fbq('trackSingle', '1771848387241512', ev);
+              }, true);
             </script>
       <!-- End Meta Pixel Code -->
     </head>
@@ -34,6 +49,9 @@
       /></noscript>
       <noscript><img height="1" width="1" style="display:none"
       src="https://www.facebook.com/tr?id=1360970855662506&ev=PageView&noscript=1"
+      /></noscript>
+      <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1771848387241512&ev=PageView&noscript=1"
       /></noscript>
       <!-- End Meta Pixel Code -->
 

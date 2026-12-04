@@ -50,12 +50,14 @@ const NUM_LABEL_CLASS =
   "text-[9px] font-semibold text-[rgba(255,255,255,0.6)] uppercase tracking-[1px] mt-[3px]";
 
 // A green solid-color CTA button (Konsultasi Sekarang).
-function CtaButton({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+// `pixelEvent` is sent to Meta Pixel 1771848387241512 on click (listener in index.html).
+function CtaButton({ href, children, className, pixelEvent }: { href: string; children: ReactNode; className?: string; pixelEvent?: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      data-pixel-event={pixelEvent}
       className={cn(
         "font-sans flex items-center justify-center bg-[#8cc63f] text-[#020717] font-bold text-sm no-underline",
         "rounded-[11px] py-[14px] px-5 w-full max-w-[316px]",
@@ -81,7 +83,7 @@ function HeroSection() {
       </h1>
 
       <div className="flex gap-2.5 justify-center flex-wrap w-full">
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-white text-[#35405f] border border-[#b3bcd5] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" data-pixel-event="AddToWishlist" className="font-sans bg-white text-[#35405f] border border-[#b3bcd5] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
         <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#8cc63f] text-white border border-[#8cc63f] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
       </div>
 
@@ -230,7 +232,7 @@ function CtaCountdownSection() {
           </p>
         </div>
 
-        <CtaButton href={FORM_URL}>Konsultasi Sekarang</CtaButton>
+        <CtaButton href={FORM_URL} pixelEvent="AddToWishlist">Konsultasi Sekarang</CtaButton>
       </div>
     </section>
   );
@@ -483,7 +485,7 @@ function PenutupSection() {
         sekarang giliran <span className="text-[#d2ff99]">Anda.</span>
       </h2>
       <div className="flex justify-center w-full px-6">
-        <CtaButton href={FORM_URL}>Konsultasi Sekarang</CtaButton>
+        <CtaButton href={FORM_URL} pixelEvent="AddToWishlist">Konsultasi Sekarang</CtaButton>
       </div>
     </section>
   );
