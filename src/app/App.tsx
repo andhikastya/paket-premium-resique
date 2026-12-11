@@ -9,11 +9,10 @@ import imgBenefit3 from "@/assets/images/225073fc6075f243f1e9242b9a679ff3ab841a9
 import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a7.webp";
 import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
 import imgChat     from "@/assets/images/chat-testimoni-redacted.webp";
-import imgSlide2   from "@/assets/images/slide-2.webp";
-import imgSlide3   from "@/assets/images/slide-3.webp";
-import imgSlide4   from "@/assets/images/slide-4.webp";
-import imgSlide5   from "@/assets/images/slide-5.webp";
-import imgSlide6   from "@/assets/images/slide-6.webp";
+import imgPaketMiniExpressPlus  from "@/assets/images/paket-mini-express-plus.webp";
+import imgPaketHomeServicePlus  from "@/assets/images/paket-home-service-plus.webp";
+import imgPaketMiniExpress      from "@/assets/images/paket-mini-express.webp";
+import imgPaketMiniHomeService  from "@/assets/images/paket-mini-home-service.webp";
 
 // Countdown repeats every 7 days, anchored to a fixed date so every visitor
 // sees the same remaining time. When it hits zero a new 7-day cycle starts.
@@ -77,9 +76,9 @@ function HeroSection() {
       <img src={imgLogo} alt="Resique" className="w-[210px] max-w-[62%] h-auto block" />
 
       <h1 className="font-sans font-extrabold text-[clamp(28px,9vw,42px)] leading-[1.12] tracking-[-0.8px] m-0 break-words">
-        <span className="text-[#cdff8a]">Gak Perlu Modal Ratusan Juta</span><br />
-        <span className="text-white">Buat Punya</span><br />
-        <span className="text-white">Bisnis Laundry !!!</span>
+        <span className="text-[#cdff8a]">Berapapun Modalmu,</span><br />
+        <span className="text-white">Kami Bisa Wujudkan</span><br />
+        <span className="text-white">Laundry Impianmu</span>
       </h1>
 
       <div className="flex gap-2.5 justify-center flex-wrap w-full">
@@ -89,15 +88,13 @@ function HeroSection() {
 
       <div className="hati-hati-flow bg-[#eed1d1] border-2 border-dashed border-[#ed1600] rounded-lg py-[13px] px-[22px] max-w-[360px] w-full">
         <p className="font-sans font-medium text-[clamp(17px,5.4vw,23px)] leading-[1.25] text-black m-0 break-words">
-          {"Tapi, "}<span className="font-extrabold text-[#ed1600]">HATI-HATI</span><br />
-          kalau ditawari harga terlalu murah.
+          <span className="font-extrabold">MODALNYA KAMU TENTUKAN,</span><br />
+          <span className="font-extrabold text-[#ed1600]">PAKETNYA RESIQUE SIAPKAN!</span>
         </p>
       </div>
 
       <div className="font-sans font-medium text-sm leading-[1.55] text-[rgba(255,255,255,0.92)] max-w-[392px] flex flex-col gap-3">
-        <p className="m-0 italic">Selisih harga 3-5 juta terlihat besar di awal.</p>
-        <p className="m-0">Tapi mesin yang rusak di bulan ke-3, dan supplier Anda hilang saat Anda butuh bantuan.</p>
-        <p className="m-0 font-bold text-[#cdff8a]">itu alasan yang bikin banyak orang akhirnya ke Resique !</p>
+        <p className="m-0"><span className="font-bold text-[#cdff8a]">Resique Supermarket Laundry</span> partner yang tepat untuk setiap tahap pertumbuhan bisnis laundrymu.</p>
       </div>
     </section>
   );
@@ -145,19 +142,24 @@ function ApalagiSection() {
 
 // ─── Section: Mau Murah (pricing intro + paket slides) ───────────────────────
 
-const paketSlides = [imgSlide2, imgSlide3, imgSlide4, imgSlide5, imgSlide6];
+const paketSlides = [
+  { src: imgPaketMiniHomeService, alt: "Paket Mini Home Service — Rp23.000.000" },
+  { src: imgPaketHomeServicePlus, alt: "Paket Home Service Plus — Rp29.000.000" },
+  { src: imgPaketMiniExpress,     alt: "Paket Mini Express — Rp45.000.000" },
+  { src: imgPaketMiniExpressPlus, alt: "Paket Mini Express Plus — Rp47.000.000" },
+];
 
 function MauMurahSection() {
   return (
     <section className="font-sans flex flex-col items-center text-center p-[40px_24px_8px] gap-6 w-full">
       <div className="flex flex-col gap-[14px] items-center w-full">
-        <h2 className="font-sans font-extrabold text-[clamp(30px,9vw,42px)] leading-[1.05] tracking-[-0.84px] m-0">
-          <span className="text-[#cdff8a]">Mau Murah,</span><br />
-          <span className="text-white">Tapi tetap Aman?</span>
+        <h2 className="font-sans font-extrabold text-[clamp(24px,7vw,34px)] leading-[1.12] tracking-[-0.6px] m-0">
+          <span className="text-[#cdff8a]">Punya Rencana Bisnis Laundry?</span><br />
+          <span className="text-white">Sesuaikan Paket Usaha dengan Kebutuhanmu!</span>
         </h2>
         <div className="font-sans text-white text-base leading-[1.4]">
           <p className="m-0 font-bold">Hanya <span className="text-[#d2ff99]">Resique Supermarket Laundry</span></p>
-          <p className="m-0 font-normal">Paket Usaha Laundry Mulai 19 Jutaan!</p>
+          <p className="m-0 font-normal">Beragam pilihan paket usaha dengan spesifikasi dan kebutuhan yang bisa disesuaikan</p>
         </div>
       </div>
 
@@ -168,8 +170,8 @@ function MauMurahSection() {
       </div>
 
       <div className="flex flex-col gap-4 w-full max-w-[382px] mt-2">
-        {paketSlides.map((src, i) => (
-          <img key={i} src={src} alt={`Paket usaha laundry Resique slide ${i + 1}`} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
+        {paketSlides.map(({ src, alt }) => (
+          <img key={alt} src={src} alt={alt} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
         ))}
       </div>
     </section>
@@ -206,9 +208,9 @@ function CtaCountdownSection() {
           <span className="text-[rgba(255,255,255,0.82)] font-bold text-xs tracking-[0.96px] uppercase mt-1">Start From</span>
           <div className="flex items-start justify-center gap-1">
             <span className="text-white font-bold text-[22px] mt-2">Rp</span>
-            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">19JUTAAN</span>
+            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">23JUTAAN</span>
           </div>
-          <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Hemat Hingga 10 Jutaan</span>
+          <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Mulai Bisnis Laundry Sekarang!</span>
         </div>
 
         {/* Countdown */}
@@ -241,7 +243,7 @@ function CtaCountdownSection() {
 // ─── Section: Kenapa Resique? ─────────────────────────────────────────────────
 
 const kenapaFeatures = [
-  { icon:"🏆", green:"Dipercaya lebih dari 500+ Member Resique",  white:"Sudah berdiri sejak 2022",               desc:"Sejak 2022 Resique sudah menjadi kepercayaan para Laudrypreneur untuk belanja kebutuhan bisnis laundry." },
+  { icon:"💰", green:"Paket Usaha bisa disesuaikan",              white:"dengan modalmu!",                        desc:"Kami bisa mewujudkan laundry impian dengan menyesuaikan kebutuhanmu." },
   { icon:"🔧", green:"After Sales Support,",                       white:"Maintenance & Teknisi Kami siap bantu!",  desc:"After Sales Resique selalu aktif dan responsif. Mulai dari konsultasi, maintenance, hingga bimbingan — kami siap bantu." },
   { icon:"📦", white:"Distributor Resmi",                         green:"Harga Lebih Terjangkau",                 desc:"Sebagai distributor resmi, harga yang kami tawarkan lebih kompetitif dibanding reseller biasa." },
   { icon:"🎁", white:"Annual reward untuk top spender",           green:"Program RMC banyak Diskonnya!",           desc:"Lebih hemat dengan Resique Member Card dan dapatkan benefit menarik di setiap transaksi plus hadiah tahunan." },
