@@ -1,5 +1,5 @@
 
-  # Landing Page Paket Usaha Resique
+  # Landing Page Paket Premium Usaha Resique
 
   This is a code bundle for Slice Design. The original project is available at https://www.figma.com/design/kFTl6TZEcugArvyuVazYof/Slice-Design.
 
