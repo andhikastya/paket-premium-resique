@@ -8,16 +8,12 @@ import imgBenefit2 from "@/assets/images/c73b670958f6c99afe5198fcc56cc27d1c4aaa1
 import imgBenefit3 from "@/assets/images/225073fc6075f243f1e9242b9a679ff3ab841a9f.webp";
 import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a7.webp";
 import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
-import imgChat     from "@/assets/images/chat-testimoni-redacted.webp";
-import imgPaketMiniExpressPlus  from "@/assets/images/paket-mini-express-plus.webp";
-import imgPaketHomeServicePlus  from "@/assets/images/paket-home-service-plus.webp";
-import imgPaketMiniExpress      from "@/assets/images/paket-mini-express.webp";
-import imgPaketMiniHomeService  from "@/assets/images/paket-mini-home-service.webp";
-
-// Countdown repeats every 7 days, anchored to a fixed date so every visitor
-// sees the same remaining time. When it hits zero a new 7-day cycle starts.
-const PROMO_CYCLE_MS = 7 * 24 * 60 * 60 * 1000;
-const PROMO_ANCHOR = new Date("2026-09-01T00:00:00+07:00").getTime();
+import imgPaketProfessional     from "@/assets/images/paket-professional.webp";
+import imgPaketProfessionalPlus from "@/assets/images/paket-professional-plus.webp";
+import imgPaketProfessionalPro  from "@/assets/images/paket-professional-pro.webp";
+import imgPaketBusiness         from "@/assets/images/paket-business.webp";
+import imgPaketBusinessPlus     from "@/assets/images/paket-business-plus.webp";
+import imgPaketBusinessPro      from "@/assets/images/paket-business-pro.webp";
 
 const FORM_URL = "https://forms.gle/W64JHQAeRSWi8hJv8";
 const WA_URL   = "https://wa.me/6287815338811";
@@ -30,7 +26,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
   static getDerivedStateFromError(e: Error): EBState { return { error: e.message }; }
   render() {
     if (this.state.error)
-      return <div className="text-white p-8 text-sm opacity-70">Error: {this.state.error}</div>;
+      return <div className="text-[#111] p-8 text-sm opacity-70">Error: {this.state.error}</div>;
     return this.props.children;
   }
 }
@@ -38,17 +34,20 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
 // ─── Shared class names ───────────────────────────────────────────────────────
 // `font-sans` = Plus Jakarta Sans (via --font-sans in theme.css).
 
+// White minimal style (ref: heymale.id): white surfaces, black type, thin gray
+// borders, black uppercase buttons. Brand green kept only as a small accent.
+const INK = "text-[#111111]";
+const MUTED = "text-[#6b7280]";
+const ACCENT = "text-[#4f8f1c]";
+const LOGO_CLASS = "h-auto block [filter:brightness(0)]";
+
 const CARD_CLASS =
-  "flex flex-col gap-2.5 rounded-[20px] p-[20px_18px_24px] border border-[rgba(134,239,172,0.3)] " +
-  "bg-[linear-gradient(to_bottom,rgba(8,16,69,0.55),rgba(0,49,114,0.35))] " +
-  "shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_0_0_1.5px_rgba(165,239,255,0.07)]";
+  "flex flex-col gap-2.5 rounded-lg p-[20px_18px_22px] bg-white border border-[#e7eaec]";
 
-const NUM_BOX_CLASS =
-  "bg-white text-black rounded-md py-[5px] px-[7px] text-[22px] font-extrabold leading-none min-w-[38px] text-center";
-const NUM_LABEL_CLASS =
-  "text-[9px] font-semibold text-[rgba(255,255,255,0.6)] uppercase tracking-[1px] mt-[3px]";
+const SECTION_TITLE_CLASS =
+  "font-sans font-extrabold uppercase tracking-[0.04em] text-[clamp(22px,6.4vw,28px)] leading-[1.15] text-[#111111] m-0";
 
-// A green solid-color CTA button (Konsultasi Sekarang).
+// Primary CTA button (Konsultasi Sekarang): solid black, uppercase.
 // `pixelEvent` is sent to Meta Pixel 1771848387241512 on click (listener in index.html).
 function CtaButton({ href, children, className, pixelEvent }: { href: string; children: ReactNode; className?: string; pixelEvent?: string }) {
   return (
@@ -58,8 +57,8 @@ function CtaButton({ href, children, className, pixelEvent }: { href: string; ch
       rel="noopener noreferrer"
       data-pixel-event={pixelEvent}
       className={cn(
-        "font-sans flex items-center justify-center bg-[#8cc63f] text-[#020717] font-bold text-sm no-underline",
-        "rounded-[11px] py-[14px] px-5 w-full max-w-[316px]",
+        "font-sans flex items-center justify-center bg-[#111111] text-white font-bold text-[13px] uppercase tracking-[0.12em] no-underline",
+        "rounded-lg py-[15px] px-5 w-full max-w-[316px] transition-colors hover:bg-[#333333]",
         className,
       )}
     >
@@ -72,69 +71,30 @@ function CtaButton({ href, children, className, pixelEvent }: { href: string; ch
 
 function HeroSection() {
   return (
-    <section className="font-sans flex flex-col items-center text-center p-[32px_24px_12px] gap-[22px] w-full">
-      <img src={imgLogo} alt="Resique" className="w-[210px] max-w-[62%] h-auto block" />
+    <section className="font-sans flex flex-col items-center text-center p-[32px_24px_28px] gap-[22px] w-full bg-white">
+      <img src={imgLogo} alt="Resique" className={cn("w-[180px] max-w-[55%]", LOGO_CLASS)} />
 
-      <h1 className="font-sans font-extrabold text-[clamp(28px,9vw,42px)] leading-[1.12] tracking-[-0.8px] m-0 break-words">
-        <span className="text-[#cdff8a]">Berapapun Modalmu,</span><br />
-        <span className="text-white">Kami Bisa Wujudkan</span><br />
-        <span className="text-white">Laundry Impianmu</span>
+      <h1 className="font-sans font-extrabold uppercase text-[clamp(24px,7.4vw,34px)] leading-[1.12] tracking-[0.01em] m-0 break-words text-[#111111]">
+        Pilih Paket, Langsung Buka Laundry.<br />
+        <span className={ACCENT}>Mulai dari Rp100 Jutaan.</span>
       </h1>
 
       <div className="flex gap-2.5 justify-center flex-wrap w-full">
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" data-pixel-event="AddToWishlist" className="font-sans bg-white text-[#35405f] border border-[#b3bcd5] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
-        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#8cc63f] text-white border border-[#8cc63f] rounded-lg py-3 px-[18px] font-bold text-sm no-underline shadow-[0_1px_1px_rgba(13,13,18,0.06)] flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" data-pixel-event="AddToWishlist" className="font-sans bg-white text-[#111111] border border-[#111111] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
+        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#111111] text-white border border-[#111111] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
       </div>
 
-      <div className="hati-hati-flow bg-[#eed1d1] border-2 border-dashed border-[#ed1600] rounded-lg py-[13px] px-[22px] max-w-[360px] w-full">
-        <p className="font-sans font-medium text-[clamp(17px,5.4vw,23px)] leading-[1.25] text-black m-0 break-words">
-          <span className="font-extrabold">MODALNYA KAMU TENTUKAN,</span><br />
-          <span className="font-extrabold text-[#ed1600]">PAKETNYA RESIQUE SIAPKAN!</span>
+      <div className="hati-hati-flow bg-[#f7f7f7] border border-[#e7eaec] rounded-lg py-[16px] px-[22px] max-w-[360px] w-full">
+        <p className="font-sans font-medium text-[clamp(16px,4.8vw,20px)] leading-[1.3] text-[#111111] m-0 break-words">
+          <span className="font-extrabold">Pilihan Mesin yang Sudah Terkurasi oleh <span className={ACCENT}>Tim R&amp;D Expert Laundry</span></span>
+        </p>
+        <p className="font-sans font-medium text-[clamp(13px,3.8vw,15px)] leading-[1.4] text-[#6b7280] mt-2 mb-0">
+          Merek Terpercaya. Mesin Terkurasi. Tepat untuk Usaha Laundry Anda.
         </p>
       </div>
 
-      <div className="font-sans font-medium text-sm leading-[1.55] text-[rgba(255,255,255,0.92)] max-w-[392px] flex flex-col gap-3">
-        <p className="m-0"><span className="font-bold text-[#cdff8a]">Resique Supermarket Laundry</span> partner yang tepat untuk setiap tahap pertumbuhan bisnis laundrymu.</p>
-      </div>
-    </section>
-  );
-}
-
-// ─── Section: Kata Mereka (chat testimoni) ───────────────────────────────────
-// Redaction (competitor/person names) is baked into chat-testimoni-redacted.webp.
-
-function KataMerekaSection() {
-  return (
-    <section className="font-sans flex flex-col items-center text-center p-[30px_24px_24px] gap-[18px] w-full">
-      <h2 className="font-sans font-bold text-[clamp(20px,6vw,24px)] tracking-[-0.46px] text-white m-0">Kata Mereka</h2>
-      <img src={imgChat} alt="Testimoni chat member Resique" className="w-full max-w-[330px] h-auto block rounded-xl" />
-    </section>
-  );
-}
-
-// ─── Section: Apalagi (fears checklist) ──────────────────────────────────────
-
-const apalagiFears = [
-  "Punya tabungan pas-pasan, takut salah beli mesin abal-abal yang gampang rusak.",
-  "Gak tahu cara operasional, gak tahu cara hitung profit, bingung mulai dari mana.",
-  "Takut setelah beli paket usaha, supplier-nya hilang dan gak mau bantu kalau ada kendala mesin.",
-];
-
-function ApalagiSection() {
-  return (
-    <section className="font-sans flex flex-col items-stretch w-full">
-      <h2 className="font-sans font-bold text-[clamp(19px,5.6vw,24px)] leading-[1.3] text-white text-center m-0 p-[6px_24px_22px]">
-        Apalagi, Mau Buka Usaha Laundry Pasti Banyak Takutnya, Kan?
-      </h2>
-      <div className="bg-[#f5f6f9] flex flex-col gap-[18px] p-[28px_26px] w-full">
-        {apalagiFears.map((t, i) => (
-          <div key={i} className="flex gap-[14px] items-start text-left">
-            <span aria-hidden className="shrink-0 w-6 h-6 rounded-full bg-[#8cc63f] flex items-center justify-center mt-px">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </span>
-            <p className="font-sans font-normal text-[15px] leading-normal text-[#35405f] m-0">{t}</p>
-          </div>
-        ))}
+      <div className="font-sans font-medium text-sm leading-[1.55] text-[#6b7280] max-w-[392px] flex flex-col gap-3">
+        <p className="m-0"><span className="font-bold text-[#111111]">Resique Supermarket Laundry</span> partner yang tepat untuk setiap tahap pertumbuhan bisnis laundrymu.</p>
       </div>
     </section>
   );
@@ -143,122 +103,70 @@ function ApalagiSection() {
 // ─── Section: Mau Murah (pricing intro + paket slides) ───────────────────────
 
 const paketSlides = [
-  { src: imgPaketMiniHomeService, alt: "Paket Mini Home Service — Rp23.000.000" },
-  { src: imgPaketHomeServicePlus, alt: "Paket Home Service Plus — Rp29.000.000" },
-  { src: imgPaketMiniExpress,     alt: "Paket Mini Express — Rp45.000.000" },
-  { src: imgPaketMiniExpressPlus, alt: "Paket Mini Express Plus — Rp47.000.000" },
+  { src: imgPaketProfessional,     alt: "Paket Professional — Rp197.000.000" },
+  { src: imgPaketProfessionalPlus, alt: "Paket Professional Plus — Rp210.000.000" },
+  { src: imgPaketProfessionalPro,  alt: "Paket Professional Pro — Rp217.000.000" },
+  { src: imgPaketBusiness,         alt: "Paket Business — Rp230.000.000" },
+  { src: imgPaketBusinessPlus,     alt: "Paket Business Plus — Rp299.000.000" },
+  { src: imgPaketBusinessPro,      alt: "Paket Business Pro — Rp359.000.000" },
 ];
 
 function MauMurahSection() {
   return (
-    <section className="font-sans flex flex-col items-center text-center p-[40px_24px_8px] gap-6 w-full">
+    <section className="font-sans flex flex-col items-center text-center p-[40px_24px_8px] gap-6 w-full bg-white border-t border-[#e7eaec]">
       <div className="flex flex-col gap-[14px] items-center w-full">
-        <h2 className="font-sans font-extrabold text-[clamp(24px,7vw,34px)] leading-[1.12] tracking-[-0.6px] m-0">
-          <span className="text-[#cdff8a]">Punya Rencana Bisnis Laundry?</span><br />
-          <span className="text-white">Sesuaikan Paket Usaha dengan Kebutuhanmu!</span>
+        <h2 className={SECTION_TITLE_CLASS}>
+          <span className={ACCENT}>Dengan Modal yang Anda Siapkan,</span><br />
+          Paket Laundry Seperti Apa yang Bisa Anda Dapatkan?
         </h2>
-        <div className="font-sans text-white text-base leading-[1.4]">
-          <p className="m-0 font-bold">Hanya <span className="text-[#d2ff99]">Resique Supermarket Laundry</span></p>
-          <p className="m-0 font-normal">Beragam pilihan paket usaha dengan spesifikasi dan kebutuhan yang bisa disesuaikan</p>
+        <div className="font-sans text-[#6b7280] text-[15px] leading-[1.5]">
+          <p className="m-0 font-bold text-[#111111]">Hanya <span className={ACCENT}>Resique Supermarket Laundry</span></p>
+          <p className="m-0 font-normal">Pilihan Mesin dan Perlengkapan Laundry sudah terkurasi oleh Laundry Expert Specialist</p>
         </div>
       </div>
 
-      <img src={imgLogo} alt="Resique" className="w-[200px] max-w-[58%] h-auto block" />
+      <img src={imgLogo} alt="Resique" className={cn("w-[160px] max-w-[50%]", LOGO_CLASS)} />
 
-      <div className="bg-[#d2ff99] border border-black rounded-full py-2.5 px-6 max-w-[374px] w-full">
-        <p className="font-sans font-bold text-sm leading-[1.35] text-[#031945] m-0">Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
-      </div>
+      <p className="font-sans font-bold uppercase tracking-[0.12em] text-[12px] leading-[1.4] text-[#111111] m-0 max-w-[374px]">Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
 
       <div className="flex flex-col gap-4 w-full max-w-[382px] mt-2">
         {paketSlides.map(({ src, alt }) => (
-          <img key={alt} src={src} alt={alt} className="w-full h-auto block rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.3)]" />
+          <img key={alt} src={src} alt={alt} className="w-full h-auto block rounded-lg border border-[#e7eaec]" />
         ))}
       </div>
     </section>
   );
 }
 
-// ─── Section: CTA + Countdown (Promo Berakhir Dalam) ─────────────────────────
+// ─── Section: CTA Konsultasi ─────────────────────────────────────────────────
 
-function useCountdown(anchor: number, cycleMs: number) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const elapsed = ((now - anchor) % cycleMs + cycleMs) % cycleMs;
-  const total = Math.floor((cycleMs - elapsed) / 1000);
-  return [
-    { label: "Hari",  value: Math.floor(total / 86400) },
-    { label: "Jam",   value: Math.floor((total % 86400) / 3600) },
-    { label: "Menit", value: Math.floor((total % 3600) / 60) },
-    { label: "Detik", value: total % 60 },
-  ];
-}
-
-function CtaCountdownSection() {
-  const units = useCountdown(PROMO_ANCHOR, PROMO_CYCLE_MS);
+function CtaSection() {
   return (
-    <section className="font-sans flex justify-center p-[44px_24px] w-full">
-      <div className="bg-[linear-gradient(201deg,rgb(83,183,170)_11%,rgb(68,168,99)_56%)] border-2 border-[rgba(255,221,81,0.55)] rounded-3xl p-[36px_24px] max-w-[380px] w-full flex flex-col items-center gap-[26px]">
-
-        {/* Pricing recap */}
-        <div className="flex flex-col items-center gap-1.5 w-full">
-          <span className="bg-[linear-gradient(to_bottom,#ff5252,#c81616)] text-white font-extrabold text-[11px] tracking-[0.88px] uppercase rounded-full py-1.5 px-[18px]">Harga Spesial 7 Orang Tercepat</span>
-          <span className="text-[rgba(255,255,255,0.82)] font-bold text-xs tracking-[0.96px] uppercase mt-1">Start From</span>
-          <div className="flex items-start justify-center gap-1">
-            <span className="text-white font-bold text-[22px] mt-2">Rp</span>
-            <span className="font-extrabold text-[clamp(46px,15vw,64px)] leading-none tracking-[-2px] bg-[linear-gradient(93deg,#ffcf61,#ffe6ad)] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]">23JUTAAN</span>
-          </div>
-          <span className="bg-[#ffdd51] text-[#0c0c0c] font-extrabold text-[12.5px] tracking-[0.25px] rounded-full py-[7px] px-3.5 border border-[rgba(34,197,94,0.45)]">Mulai Bisnis Laundry Sekarang!</span>
-        </div>
-
-        {/* Countdown */}
-        <div className="bg-[linear-gradient(to_bottom,#247668,#14453d)] rounded-[15px] max-w-[316px] w-full p-[15px_13px] flex flex-col items-center gap-2.5">
-          <span className="text-white font-extrabold text-[9.5px] tracking-[1.6px] uppercase">Promo Berakhir Dalam</span>
-          <div className="flex items-start justify-center gap-1.5">
-            {units.map((u, i) => (
-              <div key={u.label} className="flex items-start gap-1.5">
-                <div className="flex flex-col items-center">
-                  <span className={NUM_BOX_CLASS}>{String(u.value).padStart(2, "0")}</span>
-                  <span className={NUM_LABEL_CLASS}>{u.label}</span>
-                </div>
-                {i < units.length - 1 && (
-                  <span className="h-[34px] flex items-center text-xl font-bold text-[rgba(255,255,255,0.35)]">:</span>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="m-0 text-white font-semibold text-[11px]">
-            Slot tinggal <span className="font-extrabold text-[#ff5555]">2</span> dari 7
-          </p>
-        </div>
-
-        <CtaButton href={FORM_URL} pixelEvent="AddToWishlist">Konsultasi Sekarang</CtaButton>
-      </div>
+    <section className="font-sans flex justify-center p-[36px_24px] w-full bg-white">
+      <CtaButton href={FORM_URL} pixelEvent="AddToWishlist">Konsultasi Sekarang</CtaButton>
     </section>
   );
 }
 
 // ─── Section: Kenapa Resique? ─────────────────────────────────────────────────
 
-const kenapaFeatures = [
+const kenapaFeatures: { icon: string; green?: string; white?: string; desc: string }[] = [
   { icon:"💰", green:"Paket Usaha bisa disesuaikan",              white:"dengan modalmu!",                        desc:"Kami bisa mewujudkan laundry impian dengan menyesuaikan kebutuhanmu." },
   { icon:"🔧", green:"After Sales Support,",                       white:"Maintenance & Teknisi Kami siap bantu!",  desc:"After Sales Resique selalu aktif dan responsif. Mulai dari konsultasi, maintenance, hingga bimbingan — kami siap bantu." },
-  { icon:"📦", white:"Distributor Resmi",                         green:"Harga Lebih Terjangkau",                 desc:"Sebagai distributor resmi, harga yang kami tawarkan lebih kompetitif dibanding reseller biasa." },
-  { icon:"🎁", white:"Annual reward untuk top spender",           green:"Program RMC banyak Diskonnya!",           desc:"Lebih hemat dengan Resique Member Card dan dapatkan benefit menarik di setiap transaksi plus hadiah tahunan." },
-  { icon:"🚚", white:"Pengiriman di Seluruh Indonesia",           green:"Ada yang Free Ongkir!",                  desc:"Ada 7 Cabang Resique yang tersebar di seluruh Indonesia." },
+  { icon:"🤝", green:"Integrated Business Growth Ecosystem",      desc:"Solusi kebutuhan laundry yang didukung oleh ekosistem Apique Group, mulai dari Laundry Expert Specialist (LES), Apique Community, serta trainer profesional." },
+  { icon:"🏅", green:"Value-Added Membership",                     desc:"Member benefit, tier education, loyalty program." },
+  { icon:"✅", green:"Expert-Curated Products",                    desc:"Produk yang dikurasi oleh tim expert laundry berdasarkan kebutuhan operasional bisnis." },
 ];
 
 function KenapaCard({ f }: { f: typeof kenapaFeatures[0] }) {
   return (
     <div className={CARD_CLASS}>
-      <div className="text-[28px] leading-none">{f.icon}</div>
-      <div className="font-sans font-extrabold text-lg leading-[1.3]">
-        {f.green && <span className="text-[#d2ff99]">{f.green}<br /></span>}
-        {f.white && <span className="text-white">{f.white}</span>}
+      <div className="text-[26px] leading-none">{f.icon}</div>
+      <div className="font-sans font-extrabold text-[17px] leading-[1.3]">
+        {f.green && <span className={INK}>{f.green}{f.white && <br />}</span>}
+        {f.white && <span className={MUTED}>{f.white}</span>}
       </div>
-      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[rgba(255,255,255,0.72)] m-0">
+      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[#6b7280] m-0">
         {f.desc}
       </p>
     </div>
@@ -267,16 +175,16 @@ function KenapaCard({ f }: { f: typeof kenapaFeatures[0] }) {
 
 function KenapaResiqueSection() {
   return (
-    <div className="font-sans bg-[linear-gradient(to_bottom,#003172,#00060e)] w-full p-[48px_24px_64px] flex flex-col items-center gap-8">
+    <div className="font-sans bg-[#f7f7f7] border-t border-[#e7eaec] w-full p-[48px_24px_56px] flex flex-col items-center gap-8">
       <div className="text-center">
-        <h2 className="font-sans text-[30px] font-extrabold tracking-[-0.3px] leading-[1.05] m-0 mb-2 text-white">
-          {"Kenapa "}<span className="text-[#cdff8a]">Resique?</span>
+        <h2 className={cn(SECTION_TITLE_CLASS, "mb-2")}>
+          {"Kenapa "}<span className={ACCENT}>Resique?</span>
         </h2>
-        <p className="font-sans text-sm font-medium text-[rgba(255,255,255,0.7)] m-0">
+        <p className="font-sans text-sm font-medium text-[#6b7280] m-0">
           Alasan kenapa Resique beda dari penjual paket lainnya.
         </p>
       </div>
-      <div className="w-full rounded-[20px] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+      <div className="w-full rounded-lg overflow-hidden border border-[#e7eaec]">
         <img src={imgHero} alt="Resique laundry machines" className="w-full block object-cover" />
       </div>
       <div className="flex flex-col gap-4 w-full">
@@ -300,20 +208,20 @@ const benefitItems: BenefitItem[] = [
 function BenefitCard({ item }: { item: BenefitItem }) {
   return (
     <div className={CARD_CLASS}>
-      <div className="font-sans font-extrabold text-lg leading-[1.35]">
-        {item.yellow && <span className="text-[#ffd500]">{item.yellow}<br /></span>}
-        {item.green  && <span className="text-[#d8ffa4]">{item.green }<br /></span>}
-        {item.white  && <span className="text-white">{item.white }</span>}
+      <div className="font-sans font-extrabold text-[17px] leading-[1.35]">
+        {item.yellow && <span className={ACCENT}>{item.yellow}<br /></span>}
+        {item.green  && <span className={INK}>{item.green }<br /></span>}
+        {item.white  && <span className={MUTED}>{item.white }</span>}
       </div>
-      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[rgba(255,255,255,0.72)] m-0">
+      <p className="font-sans font-medium text-[13px] leading-[1.6] text-[#6b7280] m-0">
         {item.desc}
       </p>
-      <div className="bg-[rgba(0,0,0,0.25)] rounded-xl overflow-hidden p-[12px_10px_10px]">
+      <div className="bg-[#f7f7f7] rounded-lg overflow-hidden p-[12px_10px_10px]">
         <img src={item.img} alt="" className="w-full rounded-lg block" />
       </div>
       {item.badge && (
         <div className="flex justify-center mt-1">
-          <span className="font-sans font-extrabold text-[13px] text-[#1a1300] bg-[#d8ffa4] rounded-full py-2 px-5 shadow-[0_6px_9px_rgba(225,197,84,0.4),inset_0_-2px_0_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)]">
+          <span className="font-sans font-bold text-[12px] uppercase tracking-[0.08em] text-white bg-[#111111] rounded-full py-2 px-5">
             {item.badge}
           </span>
         </div>
@@ -324,12 +232,12 @@ function BenefitCard({ item }: { item: BenefitItem }) {
 
 function BenefitLainnyaSection() {
   return (
-    <div className="font-sans bg-[linear-gradient(to_bottom,#001a3d,#00060e)] w-full p-[48px_24px_40px] flex flex-col items-center gap-8">
+    <div className="font-sans bg-white border-t border-[#e7eaec] w-full p-[48px_24px_40px] flex flex-col items-center gap-8">
       <div className="text-center flex flex-col gap-2">
-        <h2 className="font-sans text-[30px] font-extrabold tracking-[-0.3px] leading-[1.05] m-0 text-white">
+        <h2 className={SECTION_TITLE_CLASS}>
           Ditambah Benefit Lainnya
         </h2>
-        <p className="font-sans text-sm font-medium text-[rgba(255,255,255,0.7)] m-0">
+        <p className="font-sans text-sm font-medium text-[#6b7280] m-0">
           alasan kenapa pelanggan ujung-ujungnya ke Resique
         </p>
       </div>
@@ -387,8 +295,8 @@ function VideoCard({
         className={cn(
           "relative block w-full aspect-[9/16] rounded-[26px] overflow-hidden bg-black cursor-pointer p-0",
           active
-            ? "border-2 border-[#cdff8a] shadow-[0_0_30px_rgba(205,255,138,0.55)]"
-            : "border border-[rgba(255,255,255,0.08)]",
+            ? "border-2 border-[#111111] shadow-[0_10px_28px_rgba(0,0,0,0.18)]"
+            : "border border-[#e7eaec]",
         )}
       >
         {playing && active ? (
@@ -433,20 +341,20 @@ function PenutupSection() {
   };
 
   return (
-    <section className="font-sans bg-[linear-gradient(to_bottom,#001a3d,#00060e)] flex flex-col items-center text-center gap-6 p-[44px_0_48px] w-full overflow-hidden">
+    <section className="font-sans bg-[#f7f7f7] border-t border-[#e7eaec] flex flex-col items-center text-center gap-6 p-[44px_0_48px] w-full overflow-hidden">
 
-      <h2 className="font-sans font-extrabold text-[clamp(24px,7.5vw,32px)] leading-[1.15] text-white m-0 px-6">
-        Dan ini kata <span className="text-[#cdff8a]">500+ member</span> Resique
+      <h2 className={cn(SECTION_TITLE_CLASS, "px-6")}>
+        Dan ini kata <span className={ACCENT}>500+ member</span> Resique
       </h2>
 
-      <div className="flex items-center justify-center gap-2 text-[rgba(255,255,255,0.75)] px-6">
+      <div className="flex items-center justify-center gap-2 text-[#6b7280] px-6">
         <button type="button" onClick={() => go(active - 1)} aria-label="Video sebelumnya" className="text-lg leading-none disabled:opacity-30" disabled={active === 0}>‹</button>
         <span className="font-medium text-[15px]">Geser untuk lihat semua video</span>
         <button type="button" onClick={() => go(active + 1)} aria-label="Video berikutnya" className="text-lg leading-none disabled:opacity-30" disabled={active === n - 1}>›</button>
       </div>
 
       <p className="font-sans font-bold text-[clamp(17px,5vw,20px)] m-0 px-6">
-        <span className="text-[#8cc63f]">Dengar langsung</span> <span className="text-white">dari mereka:</span>
+        <span className={ACCENT}>Dengar langsung</span> <span className={INK}>dari mereka:</span>
       </p>
 
       {/* Video carousel */}
@@ -476,15 +384,15 @@ function PenutupSection() {
             aria-label={`Ke video ${i + 1}`}
             className={cn(
               "h-2 rounded-full transition-all duration-300",
-              i === active ? "w-6 bg-[#cdff8a]" : "w-2 bg-[rgba(255,255,255,0.25)]",
+              i === active ? "w-6 bg-[#111111]" : "w-2 bg-[#d1d5db]",
             )}
           />
         ))}
       </div>
 
-      <h2 className="font-sans font-extrabold text-[clamp(22px,7vw,28px)] leading-[1.2] text-white m-0 mt-2 px-6">
+      <h2 className={cn(SECTION_TITLE_CLASS, "mt-2 px-6")}>
         Mereka udah buktikan,<br />
-        sekarang giliran <span className="text-[#d2ff99]">Anda.</span>
+        sekarang giliran <span className={ACCENT}>Anda.</span>
       </h2>
       <div className="flex justify-center w-full px-6">
         <CtaButton href={FORM_URL} pixelEvent="AddToWishlist">Konsultasi Sekarang</CtaButton>
@@ -497,18 +405,16 @@ function PenutupSection() {
 
 function ResiqueFlow() {
   return (
-    <div className="font-sans w-full bg-[#02113a] flex flex-col overflow-x-hidden">
+    <div className="font-sans w-full bg-white flex flex-col overflow-x-hidden">
       <style>{`
-        @keyframes heroPulse { from { transform: scale(0.94); } to { transform: scale(1); } }
+        @keyframes heroPulse { from { transform: scale(0.97); } to { transform: scale(1); } }
         .hati-hati-flow { animation: heroPulse 1s cubic-bezier(0,0,0.58,1) infinite alternate; transform-origin:center center; }
         @media (prefers-reduced-motion: reduce) { .hati-hati-flow { animation:none; transform:none; } }
       `}</style>
 
       <HeroSection />
-      <KataMerekaSection />
-      <ApalagiSection />
       <MauMurahSection />
-      <CtaCountdownSection />
+      <CtaSection />
       <KenapaResiqueSection />
       <BenefitLainnyaSection />
       <PenutupSection />
@@ -520,8 +426,8 @@ function ResiqueFlow() {
 
 export default function App() {
   return (
-    <div className="min-h-screen w-full bg-[#02113a] flex justify-center">
-      <div className="w-full max-w-[480px]">
+    <div className="min-h-screen w-full bg-[#f2f2f2] flex justify-center">
+      <div className="w-full max-w-[480px] bg-white">
         <ErrorBoundary>
           <ResiqueFlow />
         </ErrorBoundary>
