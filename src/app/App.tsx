@@ -165,8 +165,6 @@ function CtaSection() {
 // ─── Section: Kenapa Resique? ─────────────────────────────────────────────────
 
 const kenapaFeatures: { icon: string; green?: string; white?: string; desc: string }[] = [
-  { icon:"💰", green:"Paket Usaha bisa disesuaikan",              white:"dengan modalmu!",                        desc:"Kami bisa mewujudkan laundry impian dengan menyesuaikan kebutuhanmu." },
-  { icon:"🔧", green:"After Sales Support,",                       white:"Maintenance & Teknisi Kami siap bantu!",  desc:"After Sales Resique selalu aktif dan responsif. Mulai dari konsultasi, maintenance, hingga bimbingan — kami siap bantu." },
   { icon:"🤝", green:"Integrated Business Growth Ecosystem",      desc:"Solusi kebutuhan laundry yang didukung oleh ekosistem Apique Group, mulai dari Laundry Expert Specialist (LES), Apique Community, serta trainer profesional." },
   { icon:"🏅", green:"Value-Added Membership",                     desc:"Member benefit, tier education, loyalty program." },
   { icon:"✅", green:"Expert-Curated Products",                    desc:"Produk yang dikurasi oleh tim expert laundry berdasarkan kebutuhan operasional bisnis." },
