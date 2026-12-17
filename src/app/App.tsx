@@ -37,7 +37,6 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
 // White minimal style (ref: heymale.id): white surfaces, black type, thin gray
 // borders, black uppercase buttons. Brand green kept only as a small accent.
 const INK = "text-[#1e1e5c]";          // Resique navy (from logo) for titles
-const MUTED = "text-[#6b7280]";
 const ACCENT = "text-[#4f8f1c]";
 const LOGO_CLASS = "h-auto block";
 
@@ -64,6 +63,21 @@ function CtaButton({ href, children, className, pixelEvent }: { href: string; ch
     >
       {children}
     </a>
+  );
+}
+
+// Card title: with 2+ lines the first is green and the rest Resique navy;
+// a single line is navy.
+function TitleLines({ lines }: { lines: (string | undefined)[] }) {
+  const ls = lines.filter(Boolean) as string[];
+  return (
+    <>
+      {ls.map((t, i) => (
+        <span key={i} className={ls.length > 1 && i === 0 ? ACCENT : INK}>
+          {t}{i < ls.length - 1 && <br />}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -163,8 +177,7 @@ function KenapaCard({ f }: { f: typeof kenapaFeatures[0] }) {
     <div className={CARD_CLASS}>
       <div className="text-[26px] leading-none">{f.icon}</div>
       <div className="font-sans font-extrabold text-[17px] leading-[1.3]">
-        {f.green && <span className={INK}>{f.green}{f.white && <br />}</span>}
-        {f.white && <span className={MUTED}>{f.white}</span>}
+        <TitleLines lines={[f.green, f.white]} />
       </div>
       <p className="font-sans font-medium text-[13px] leading-[1.6] text-[#6b7280] m-0">
         {f.desc}
@@ -209,9 +222,7 @@ function BenefitCard({ item }: { item: BenefitItem }) {
   return (
     <div className={CARD_CLASS}>
       <div className="font-sans font-extrabold text-[17px] leading-[1.35]">
-        {item.yellow && <span className={ACCENT}>{item.yellow}<br /></span>}
-        {item.green  && <span className={INK}>{item.green }<br /></span>}
-        {item.white  && <span className={MUTED}>{item.white }</span>}
+        <TitleLines lines={[item.yellow, item.green, item.white]} />
       </div>
       <p className="font-sans font-medium text-[13px] leading-[1.6] text-[#6b7280] m-0">
         {item.desc}
