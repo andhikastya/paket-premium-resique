@@ -46,7 +46,7 @@ const CARD_CLASS =
 const SECTION_TITLE_CLASS =
   "font-sans font-extrabold uppercase tracking-[0.04em] text-[clamp(22px,6.4vw,28px)] leading-[1.15] text-[#1e1e5c] m-0";
 
-// Primary CTA button (Konsultasi Sekarang): solid black, uppercase.
+// Primary CTA button (Konsultasi Sekarang): solid Resique navy, uppercase.
 // `pixelEvent` is sent to Meta Pixel 1771848387241512 on click (listener in index.html).
 function CtaButton({ href, children, className, pixelEvent }: { href: string; children: ReactNode; className?: string; pixelEvent?: string }) {
   return (
@@ -56,8 +56,8 @@ function CtaButton({ href, children, className, pixelEvent }: { href: string; ch
       rel="noopener noreferrer"
       data-pixel-event={pixelEvent}
       className={cn(
-        "font-sans flex items-center justify-center bg-[#111111] text-white font-bold text-[13px] uppercase tracking-[0.12em] no-underline",
-        "rounded-lg py-[15px] px-5 w-full max-w-[316px] transition-colors hover:bg-[#333333]",
+        "font-sans flex items-center justify-center bg-[#1e1e5c] text-white font-bold text-[13px] uppercase tracking-[0.12em] no-underline",
+        "rounded-lg py-[15px] px-5 w-full max-w-[316px] transition-colors hover:bg-[#2d2d80]",
         className,
       )}
     >
@@ -94,8 +94,8 @@ function HeroSection() {
       </h1>
 
       <div className="flex gap-2.5 justify-center flex-wrap w-full">
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" data-pixel-event="AddToWishlist" className="font-sans bg-white text-[#111111] border border-[#111111] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
-        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#111111] text-white border border-[#111111] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" data-pixel-event="AddToWishlist" className="font-sans bg-white text-[#1e1e5c] border border-[#1e1e5c] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Konsultasi Gratis</a>
+        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="font-sans bg-[#1e1e5c] text-white border border-[#1e1e5c] rounded-lg py-3 px-3 font-bold text-[12px] uppercase tracking-[0.06em] whitespace-nowrap no-underline flex-[1_1_140px] max-w-[180px]">Hubungi Kami</a>
       </div>
 
       <div className="hati-hati-flow bg-[#f7f7f7] border border-[#e7eaec] rounded-lg py-[16px] px-[22px] max-w-[360px] w-full">
