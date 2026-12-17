@@ -7,7 +7,7 @@ import imgBenefit1 from "@/assets/images/b2ffb932af7cfb953123e1b5b298ffa6b0fcb58
 import imgBenefit2 from "@/assets/images/c73b670958f6c99afe5198fcc56cc27d1c4aaa10.webp";
 import imgBenefit3 from "@/assets/images/225073fc6075f243f1e9242b9a679ff3ab841a9f.webp";
 import imgBenefit4 from "@/assets/images/9d11256bb1b1a8671d84f269438b175546db02a7.webp";
-import imgLogo     from "@/assets/images/4cc481542f68c1cf106ddb10c8b4f57e19a7adcf.webp";
+import imgLogo     from "@/assets/images/logo-resique-color.webp";
 import imgPaketProfessional     from "@/assets/images/paket-professional.webp";
 import imgPaketProfessionalPlus from "@/assets/images/paket-professional-plus.webp";
 import imgPaketProfessionalPro  from "@/assets/images/paket-professional-pro.webp";
@@ -36,16 +36,16 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
 
 // White minimal style (ref: heymale.id): white surfaces, black type, thin gray
 // borders, black uppercase buttons. Brand green kept only as a small accent.
-const INK = "text-[#111111]";
+const INK = "text-[#1e1e5c]";          // Resique navy (from logo) for titles
 const MUTED = "text-[#6b7280]";
 const ACCENT = "text-[#4f8f1c]";
-const LOGO_CLASS = "h-auto block [filter:brightness(0)]";
+const LOGO_CLASS = "h-auto block";
 
 const CARD_CLASS =
   "flex flex-col gap-2.5 rounded-lg p-[20px_18px_22px] bg-white border border-[#e7eaec]";
 
 const SECTION_TITLE_CLASS =
-  "font-sans font-extrabold uppercase tracking-[0.04em] text-[clamp(22px,6.4vw,28px)] leading-[1.15] text-[#111111] m-0";
+  "font-sans font-extrabold uppercase tracking-[0.04em] text-[clamp(22px,6.4vw,28px)] leading-[1.15] text-[#1e1e5c] m-0";
 
 // Primary CTA button (Konsultasi Sekarang): solid black, uppercase.
 // `pixelEvent` is sent to Meta Pixel 1771848387241512 on click (listener in index.html).
@@ -74,7 +74,7 @@ function HeroSection() {
     <section className="font-sans flex flex-col items-center text-center p-[32px_24px_28px] gap-[22px] w-full bg-white">
       <img src={imgLogo} alt="Resique" className={cn("w-[180px] max-w-[55%]", LOGO_CLASS)} />
 
-      <h1 className="font-sans font-extrabold uppercase text-[clamp(24px,7.4vw,34px)] leading-[1.12] tracking-[0.01em] m-0 break-words text-[#111111]">
+      <h1 className="font-sans font-extrabold uppercase text-[clamp(24px,7.4vw,34px)] leading-[1.12] tracking-[0.01em] m-0 break-words text-[#1e1e5c]">
         Pilih Paket, Langsung Buka Laundry.<br />
         <span className={ACCENT}>Mulai dari Rp100 Jutaan.</span>
       </h1>
@@ -85,7 +85,7 @@ function HeroSection() {
       </div>
 
       <div className="hati-hati-flow bg-[#f7f7f7] border border-[#e7eaec] rounded-lg py-[16px] px-[22px] max-w-[360px] w-full">
-        <p className="font-sans font-medium text-[clamp(16px,4.8vw,20px)] leading-[1.3] text-[#111111] m-0 break-words">
+        <p className="font-sans font-medium text-[clamp(16px,4.8vw,20px)] leading-[1.3] text-[#1e1e5c] m-0 break-words">
           <span className="font-extrabold">Pilihan Mesin yang Sudah Terkurasi oleh <span className={ACCENT}>Tim R&amp;D Expert Laundry</span></span>
         </p>
         <p className="font-sans font-medium text-[clamp(13px,3.8vw,15px)] leading-[1.4] text-[#6b7280] mt-2 mb-0">
@@ -94,7 +94,7 @@ function HeroSection() {
       </div>
 
       <div className="font-sans font-medium text-sm leading-[1.55] text-[#6b7280] max-w-[392px] flex flex-col gap-3">
-        <p className="m-0"><span className="font-bold text-[#111111]">Resique Supermarket Laundry</span> partner yang tepat untuk setiap tahap pertumbuhan bisnis laundrymu.</p>
+        <p className="m-0"><span className="font-bold text-[#1e1e5c]">Resique Supermarket Laundry</span> partner yang tepat untuk setiap tahap pertumbuhan bisnis laundrymu.</p>
       </div>
     </section>
   );
@@ -120,14 +120,14 @@ function MauMurahSection() {
           Paket Laundry Seperti Apa yang Bisa Anda Dapatkan?
         </h2>
         <div className="font-sans text-[#6b7280] text-[15px] leading-[1.5]">
-          <p className="m-0 font-bold text-[#111111]">Hanya <span className={ACCENT}>Resique Supermarket Laundry</span></p>
+          <p className="m-0 font-bold text-[#1e1e5c]">Hanya <span className={ACCENT}>Resique Supermarket Laundry</span></p>
           <p className="m-0 font-normal">Pilihan Mesin dan Perlengkapan Laundry sudah terkurasi oleh Laundry Expert Specialist</p>
         </div>
       </div>
 
       <img src={imgLogo} alt="Resique" className={cn("w-[160px] max-w-[50%]", LOGO_CLASS)} />
 
-      <p className="font-sans font-bold uppercase tracking-[0.12em] text-[12px] leading-[1.4] text-[#111111] m-0 max-w-[374px]">Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
+      <p className="font-sans font-bold uppercase tracking-[0.12em] text-[12px] leading-[1.4] text-[#1e1e5c] m-0 max-w-[374px]">Pilih Paket Yang Sesuai Dengan Kebutuhan Kamu</p>
 
       <div className="flex flex-col gap-4 w-full max-w-[382px] mt-2">
         {paketSlides.map(({ src, alt }) => (
